@@ -1,0 +1,54 @@
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
+import time
+
+# Step 1: Open Chrome browser
+service = Service(executable_path="C:\\Selenium\\chromedriver.exe")
+driver = webdriver.Chrome(service=service)
+
+
+# Step 2: Navigate to SauceDemo login page
+driver.get("https://www.saucedemo.com/")
+print("Opened SauceDemo login page")
+
+
+
+
+# Step 3: Enter username using relative XPATH
+username = driver.find_element(By.XPATH, "(//input)[1]")
+username.send_keys("standard_user")
+time.sleep(5)
+
+
+# Step 4: Enter password using relative XPATH
+password = driver.find_element(By.XPATH, "//input[@name='password']")
+password.send_keys("secret_sauce")
+time.sleep(2)
+
+
+# Step 5: Click login button using relative XPATH
+loginBtn = driver.find_element(By.XPATH, "//input[@id='login-button']")
+loginBtn.click()
+time.sleep(5)
+
+#contains locate add to cart button
+#addtocart = driver.find_element(By.XPATH, "//button[contains(@id,'sauce-labs-bolt-t-shirt')]")
+#addtocart.click()
+#time.sleep(10)
+
+#find product link for sauce lab backpack using by .link by
+productlink =driver.find_element(By.LINK_TEXT,"Sauce Labs Fleece Jacket")
+productlink.click()
+time.sleep(5)
+
+#Text locate web element sauce lab fleece jacketr and perform click action
+#product = driver.find_element(By.XPATH, "//div[text()='Sauce Labs Fleece Jacket']") 
+#product.click()
+#time.sleep(5)
+
+# Step 6: Close browser
+driver.quit()
+time.sleep(5)
+
+
