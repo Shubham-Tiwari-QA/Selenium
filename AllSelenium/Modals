@@ -1,0 +1,41 @@
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.options import Options
+import time
+
+# Set Chrome options
+options = Options()
+options.add_argument("--ignore-certificate-errors")
+options.add_argument("--ignore-ssl-errors=yes")
+options.add_argument("--allow-insecure-localhost")
+
+# Initialize Chrome browser with options
+driver = webdriver.Chrome(options=options)
+
+# Open the webpage
+driver.get("https://practice-automation.com/modals/")
+
+# Fetch window title
+print("Window title:", driver.title)
+
+# Fetch current URL
+print("URL:", driver.current_url)
+
+Modals = driver.find_element(By.ID, "simpleModal")
+Modals.click()
+
+# find modal Title
+modals_header = driver.find_elements(By.ID,"pum_popup_title_1318")
+print(f"MOdal Title: {modals_header}")
+
+#find modal content
+modal_content = driver.find_elements(By.XPATH, "//div[@class='pum-content popmake-content']")
+print(f"Modal content: {modal_content}")
+
+#close modals
+
+driver.find_element(By.XPATH, "(//button[@class='pum-close popmake-close'])[2]").click()
+
+time.sleep(10)
+driver.quit()

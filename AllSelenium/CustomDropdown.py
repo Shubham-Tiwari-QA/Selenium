@@ -23,6 +23,7 @@ time.sleep(1)
 dropdown.click()
 time.sleep(1)
 
+
 # Select "Red"
 option_red = driver.find_element(By.XPATH, "//div[@class='custom-options']/div[text()='Red']")
 option_red.click()
