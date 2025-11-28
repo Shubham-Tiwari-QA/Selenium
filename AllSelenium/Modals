@@ -38,4 +38,4 @@ print(f"Modal content: {modal_content}")
 driver.find_element(By.XPATH, "(//button[@class='pum-close popmake-close'])[2]").click()
 
 time.sleep(10)
-driver.quit()
+driver.quit() 
