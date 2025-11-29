@@ -14,7 +14,7 @@ options.add_argument("--allow-insecure-localhost")
 driver = webdriver.Chrome(options=options)
 
 # Open the webpage
-driver.get("https://practice-automation.com/modals/")
+driver.get("https://stagelearn.classmonitor.com/teacher/login")
 
 # Fetch window title
 print("Window title:", driver.title)
@@ -22,6 +22,10 @@ print("Window title:", driver.title)
 # Fetch current URL
 print("URL:", driver.current_url)
 
+### Modals  #####
+
+
+'''
 Modals = driver.find_element(By.ID, "simpleModal")
 Modals.click()
 
@@ -37,5 +41,69 @@ print(f"Modal content: {modal_content}")
 
 driver.find_element(By.XPATH, "(//button[@class='pum-close popmake-close'])[2]").click()
 
-time.sleep(10)
-driver.quit() 
+
+
+#### Forms Modals ####
+FormModals = driver.find_element(By.ID, "formModal")
+FormModals.click()
+time.sleep(3)
+
+# Fill Name
+name = driver.find_element(By.ID, "g1051-name")
+name.send_keys("Shubham Tiwari")
+time.sleep(2)
+
+# Fill Email
+email = driver.find_element(By.ID, "g1051-email")
+email.send_keys("Shubham@yopmail.com")
+time.sleep(2)
+
+# Locate Submit Button
+submit = driver.find_element(By.XPATH, "(//button[@class='pushbutton-wide'])[1]")
+
+# Scroll to submit button
+driver.execute_script("arguments[0].scrollIntoView(true);", submit)
+time.sleep(1)
+
+# Click Submit
+submit.click()
+time.sleep(5)
+
+'''
+# Enter phone number
+phone = driver.find_element(By.ID, "mobile")
+phone.send_keys("8319779123")
+time.sleep(2)
+
+
+password = driver.find_element(By.ID, "userLoginPassword")
+password.click()
+time.sleep(2)
+
+# Click Continue / Submit to go to password step
+submit = driver.find_element(By.ID, "btnLogin")
+submit.click()
+time.sleep(2)
+
+password = driver.find_element(By.ID, "txtPassword")
+password.send_keys("12345678")
+time.sleep(2)
+
+submit = driver.find_element(By.ID, "btnSubmit")
+submit.click()
+time.sleep(2)
+
+'''
+# Enter password
+Password = driver.find_element(By.ID, "txtPassword")
+Password.send_keys("12345678")
+time.sleep(2)
+
+# Click Login button
+Login = driver.find_element(By.ID, "btnSubmit")
+Login.click()
+
+# Click Submit
+submit.click()
+time.sleep(5)
+'''

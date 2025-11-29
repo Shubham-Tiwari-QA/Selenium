@@ -7,7 +7,7 @@ import time
 driver = webdriver.Chrome()
 
 # Open the webpage
-driver.get("https://dmytro-ch21.github.io/html/web-elements.html")
+driver.get("https://dmytro-ch21.github.io/htmlweb/-elements.html")
 
 #fetch windpow title
 print("window title:",driver.title)
